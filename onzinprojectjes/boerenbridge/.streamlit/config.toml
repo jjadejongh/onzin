@@ -1,0 +1,22 @@
+[browser]
+gatherUsageStats = false
+
+[server]
+address = "localhost"
+headless = true
+
+[theme]
+font = "sans-serif"
+showSidebarBorder = true
+
+[theme.light]
+primaryColor = "#0A745E"
+backgroundColor = "#F8F9F5"
+secondaryBackgroundColor = "#EDF0E9"
+textColor = "#172B25"
+
+[theme.dark]
+primaryColor = "#69D6B2"
+backgroundColor = "#141C19"
+secondaryBackgroundColor = "#1D2A25"
+textColor = "#E8F0E9"

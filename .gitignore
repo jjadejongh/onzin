@@ -1,0 +1,11 @@
+# Python-generated files
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.egg-info/
+
+# Local environments and caches
+.venv/
+.uv-cache/
+.pytest_cache/

@@ -1,0 +1,135 @@
+.block-container {
+    max-width: 76rem;
+    padding-top: 3.25rem;
+    padding-bottom: 3rem;
+}
+
+.bridge-hero {
+    align-items: center;
+    background: linear-gradient(112deg, #123b31, #1a5946);
+    border-radius: 1.15rem;
+    color: #f5faf5;
+    display: flex;
+    gap: 1.25rem;
+    justify-content: space-between;
+    min-height: 8.5rem;
+    overflow: hidden;
+    padding: 1.5rem clamp(1.1rem, 4vw, 2rem);
+}
+.bridge-hero h1 {
+    color: inherit;
+    font-size: clamp(1.85rem, 6vw, 3.65rem);
+    font-weight: 750;
+    letter-spacing: -.055em;
+    line-height: 1.05;
+    margin: 0 0 .45rem;
+    padding: 0;
+}
+.bridge-hero p { color: #d3e6da; margin: 0; }
+.hero-cards { position: relative; flex: 0 0 7rem; height: 6rem; }
+.hero-cards span {
+    background: #e8f4e9;
+    border: 1px solid #fff9;
+    border-radius: .65rem;
+    box-shadow: 0 4px 16px #0e2e31aa;
+    color: #1d5e49;
+    display: grid;
+    font: 2rem Georgia, serif;
+    height: 4.65rem;
+    place-items: center;
+    position: absolute;
+    top: .65rem;
+    width: 3.4rem;
+}
+.hero-cards span:first-child { left: .45rem; transform: rotate(-17deg); }
+.hero-cards span:last-child { background: #fdfff8; color: #ae4c43; left: 3.3rem; transform: rotate(12deg); }
+
+.game-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .65rem; }
+.game-kpi {
+    background: color-mix(in srgb, currentColor 4%, transparent);
+    border: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+    border-radius: .75rem;
+    min-width: 0;
+    padding: .65rem .85rem;
+}
+.game-kpi strong { display: block; font-size: 1.22rem; overflow-wrap: anywhere; }
+.game-kpi small { display: block; font-size: .79rem; }
+.standings {
+    display: grid;
+    gap: .5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    max-height: 15rem;
+    overflow: auto;
+}
+.standing {
+    align-items: center;
+    background: color-mix(in srgb, currentColor 5%, transparent);
+    border-radius: .5rem;
+    display: flex;
+    gap: .45rem;
+    padding: .4rem .55rem;
+}
+.standing-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.standing-rank { font-variant-numeric: tabular-nums; min-width: 1.4rem; }
+.standing-points { font-weight: 700; white-space: nowrap; }
+.player-dot {
+    background: var(--player);
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+    height: .6rem;
+    margin-right: .25rem;
+    width: .6rem;
+}
+
+.score-scroll {
+    border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+    border-radius: .75rem;
+    max-height: 32rem;
+    overflow: auto;
+}
+.score-table {
+    --table-bg: #f8f9f5;
+    --table-head: #edf0e9;
+    --gold: #f4d893;
+    --exact: #2d8756;
+    --over: #b86e26;
+    --under: #bf515b;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-variant-numeric: tabular-nums;
+    min-width: 100%;
+}
+.theme-dark .score-table {
+    --table-bg: #141c19;
+    --table-head: #1d2a25;
+    --gold: #785b25;
+    --exact: #62c28b;
+    --over: #edac59;
+    --under: #ea8690;
+}
+.score-table :is(td, th) {
+    border-bottom: 1px solid color-mix(in srgb, currentColor 13%, transparent);
+    min-width: 5.2rem;
+    padding: .55rem .8rem;
+    text-align: right;
+    vertical-align: middle;
+}
+.score-table th:first-child { text-align: left; min-width: 7rem; white-space: nowrap; }
+.score-table thead th { white-space: nowrap; }
+.score-table thead { position: sticky; top: 0; z-index: 1; }
+.score-table thead tr:first-child { background: var(--table-head); }
+.score-total { background: var(--table-bg); font-size: 1.15rem; font-weight: 700; }
+.score-table tbody small { font-size: .72em; }
+.score-table .leader-cell { background: var(--gold); }
+.score-table .status-exact { background: color-mix(in srgb, var(--exact) 13%, transparent); }
+.score-table .status-over { background: color-mix(in srgb, var(--over) 14%, transparent); }
+.score-table .status-under { background: color-mix(in srgb, var(--under) 14%, transparent); }
+
+@media (max-width: 600px) {
+    .block-container { padding-top: 2.75rem; }
+    .game-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .bridge-hero { gap: .4rem; min-height: 7.5rem; }
+    .hero-cards { flex-basis: 3.75rem; scale: .68; transform-origin: left center; }
+    .hero-cards span:last-child { left: 2rem; }
+}

@@ -1,0 +1,6 @@
+[project]
+name = "voor-saus"
+version = "0.1.0"
+description = "Python workspace for Voor saus"
+requires-python = ">=3.12"
+dependencies = []
