@@ -3,4 +3,11 @@ name = "voor-saus"
 version = "0.1.0"
 description = "Python workspace for Voor saus"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "pandas>=2.2,<4",
+    "plotly>=6,<7",
+    "streamlit>=1.52,<2",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10"]

@@ -4,18 +4,19 @@ Houd voorspellingen, slagen en scores lokaal bij. De app bewaart de lopende rond
 
 ## Installeren en starten
 
-Open een terminal in `onzinprojectjes/boerenbridge`. Gebruik Python 3.12 en bij voorkeur een virtuele omgeving.
+Open een terminal in de hoofdmap van het project (`Voor saus` of `onzin` na het klonen). Met uv worden de benodigde pakketten bij de eerste start geïnstalleerd.
 
 ```powershell
-pip install -r requirements.txt
-python -m streamlit run app.py
+uv run --directory onzinprojectjes/boerenbridge streamlit run app.py
 ```
 
-In de bestaande uv-omgeving van `Voor saus` werken ook deze PowerShell-commando's.
+Sta je al in `onzinprojectjes/boerenbridge`, gebruik dan `uv run streamlit run app.py`.
+
+Gebruik je liever pip, open dan `onzinprojectjes/boerenbridge` in een actieve Python 3.12-omgeving.
 
 ```powershell
-uv pip install --python ../../.venv/Scripts/python.exe -r requirements.txt
-& ../../.venv/Scripts/python.exe -m streamlit run app.py
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
 ```
 
 Open de URL die in de terminal verschijnt, normaal [localhost:8501](http://localhost:8501). Als poort 8501 bezet is, kiest Streamlit automatisch de volgende vrije poort. De weergave volgt je systeemthema. Via het menu rechtsboven kun je wisselen tussen de lichte en donkere weergave.
@@ -46,4 +47,4 @@ De tabel gebruikt groen voor een juiste voorspelling, oranje voor een overslag, 
 python -m pytest
 ```
 
-Met de bestaande uv-omgeving kun je de tests uitvoeren met `& ../../.venv/Scripts/python.exe -m pytest`.
+Met uv kun je vanuit deze map testen met `uv run python -m pytest`.
