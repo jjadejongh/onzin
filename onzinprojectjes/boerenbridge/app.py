@@ -198,16 +198,17 @@ def render_dashboard(game: Game, ranking) -> None:
             st.html(f'<div class="standings">{"".join(players)}</div>')
 
 
-def round_inputs(game: Game, cards: int, defaults: dict[str, int], field: str, prefix: str) -> dict[str, int]:
+def round_inputs(game: Game, round_number: int, defaults: dict[str, int], field: str, prefix: str) -> dict[str, int]:
+    cards = game.schedule[round_number - 1]
     values = {}
-    # Create one row at a time so keyboard order follows the roster.
-    for offset in range(0, len(game.players), 3):
-        columns = st.columns(3)
-        for column, player in zip(columns, game.players[offset:offset + 3]):
-            values[player.id] = column.number_input(
-                f"{player.name} · {field}", min_value=0, max_value=cards, step=1,
-                value=defaults.get(player.id, 0), key=ui_key(game, f"{prefix}-{player.id}"),
-            )
+    for position, player in enumerate(game.bidding_order(round_number)):
+        label = f"{player.name} · {field}"
+        if position == 0:
+            label += " · *Biedt als eerste*"
+        values[player.id] = st.number_input(
+            label, min_value=0, max_value=cards, step=1, width=360,
+            value=defaults.get(player.id, 0), key=ui_key(game, f"{prefix}-{player.id}"),
+        )
     return values
 
 
@@ -236,12 +237,12 @@ def render_round(game: Game) -> Game:
         if game.predictions_locked:
             st.markdown("**2. Behaalde slagen**")
             st.caption("Voorspellingen · " + " · ".join(
-                f"{player.name}: {game.draft.predictions[player.id]}" for player in game.players
+                f"{player.name}: {game.draft.predictions[player.id]}" for player in game.bidding_order(number)
             ))
-            values = round_inputs(game, cards, game.draft.tricks, "behaald", f"round-{number}-{stage}")
+            values = round_inputs(game, number, game.draft.tricks, "behaald", f"round-{number}-{stage}")
         else:
             st.markdown("**1. Voorspellingen**")
-            values = round_inputs(game, cards, game.draft.predictions, "voorspeld", f"round-{number}-{stage}")
+            values = round_inputs(game, number, game.draft.predictions, "voorspeld", f"round-{number}-{stage}")
 
         saved = change_game(game, save_draft, values, rerun=False)
         total = sum(values.values())
@@ -271,12 +272,11 @@ def render_correction(game: Game) -> None:
             key=ui_key(game, "correction-selection"),
         )
         entry = game.rounds[number - 1]
-        cards = game.schedule[number - 1]
         with st.form(ui_key(game, f"correct-{number}")):
             st.markdown("**Voorspelde slagen**")
-            predictions = round_inputs(game, cards, entry.predictions, "voorspeld", f"correct-{number}-predicted")
+            predictions = round_inputs(game, number, entry.predictions, "voorspeld", f"correct-{number}-predicted")
             st.markdown("**Behaalde slagen**")
-            tricks = round_inputs(game, cards, entry.tricks, "behaald", f"correct-{number}-taken")
+            tricks = round_inputs(game, number, entry.tricks, "behaald", f"correct-{number}-taken")
             if st.form_submit_button("Correctie opslaan", type="primary"):
                 change_game(game, correct_round, number, RoundEntry(predictions, tricks))
 

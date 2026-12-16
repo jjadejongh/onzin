@@ -2,6 +2,7 @@ import pytest
 
 from src.game import add_player, finish_round, lock_predictions, save_draft, start_game
 from src.storage import StaleStateError, load_game, save_game
+from src.visualization import score_history
 
 
 def test_resume_a_game_with_scores_and_unfinished_round(tmp_path):
@@ -12,7 +13,7 @@ def test_resume_a_game_with_scores_and_unfinished_round(tmp_path):
     add_player(game, "Sam")
     first, second = [player.id for player in game.players]
     start_game(game)
-    save_draft(game, {first: 1, second: 0})
+    save_draft(game, {first: 0, second: 1})
     lock_predictions(game)
     save_draft(game, {first: 1, second: 0})
     finish_round(game)
@@ -25,6 +26,8 @@ def test_resume_a_game_with_scores_and_unfinished_round(tmp_path):
     assert loaded == game
     assert loaded.current_cards == 2
     assert loaded.predictions_locked
+    assert [player.id for player in loaded.bidding_order(len(loaded.rounds) + 1)] == [second, first]
+    assert score_history(loaded)["total"].tolist() == [-1, -1]
     assert "Zoë" in path.read_text(encoding="utf-8")
     assert list(path.parent.iterdir()) == [path]
 

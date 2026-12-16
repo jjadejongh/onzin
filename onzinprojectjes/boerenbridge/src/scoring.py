@@ -1,3 +1,6 @@
 def score_tricks(predicted: int, taken: int, points_per_trick: int, bonus: int) -> int:
-    """Award the bonus and points per trick for an exact prediction."""
-    return bonus + taken * points_per_trick if taken == predicted else 0
+    """Reward an exact bid and deduct points for every trick off the bid."""
+    difference = abs(taken - predicted)
+    if difference == 0:
+        return bonus + taken * points_per_trick
+    return -difference * points_per_trick

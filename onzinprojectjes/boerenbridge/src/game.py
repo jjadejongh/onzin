@@ -48,6 +48,11 @@ class Game:
     def finished(self) -> bool:
         return self.started and self.current_cards is None
 
+    def bidding_order(self, round_number: int) -> list[Player]:
+        """Rotate the roster using the one-based round number."""
+        first = (round_number - 1) % len(self.players)
+        return self.players[first:] + self.players[:first]
+
 
 def max_allowed_round(player_count: int) -> int:
     if not 2 <= player_count <= DECK_SIZE:

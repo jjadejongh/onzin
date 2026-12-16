@@ -14,6 +14,14 @@ def test_exact_prediction(tricks, points, bonus, expected):
     assert score_tricks(tricks, tricks, points, bonus) == expected
 
 
-@pytest.mark.parametrize(("predicted", "taken"), [(2, 1), (2, 3)])
-def test_missed_prediction(predicted, taken):
-    assert score_tricks(predicted, taken, 5, 10) == 0
+@pytest.mark.parametrize(("predicted", "taken", "points", "expected"), [
+    (3, 2, 3, -3),
+    (3, 4, 3, -3),
+    (3, 1, 3, -6),
+    (3, 5, 3, -6),
+    (3, 0, 3, -9),
+    (2, 1, 1, -1),
+    (2, 3, 5, -5),
+])
+def test_missed_prediction(predicted, taken, points, expected):
+    assert score_tricks(predicted, taken, points, 10) == expected
