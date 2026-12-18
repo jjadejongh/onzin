@@ -1,0 +1,146 @@
+.block-container {
+    max-width: 76rem;
+    padding-top: 3.25rem;
+    padding-bottom: 3rem;
+}
+.rikken-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(112deg, #123b31, #1a5946);
+    color: #f5faf5;
+    border-radius: 1.15rem;
+    overflow: hidden;
+    padding: 1.2rem clamp(1.2rem, 4vw, 2rem);
+}
+.rikken-hero h1 {
+    color: inherit;
+    font-weight: 750;
+    font-size: clamp(2.2rem, 6vw, 3.4rem);
+    letter-spacing: -.05em;
+    line-height: 1.06;
+    margin: 0 0 .4rem;
+    padding: 0;
+}
+.rikken-hero p { color: #d3e6da; margin: 0; }
+.hero-cards { position: relative; flex: 0 0 7rem; height: 5.2rem; }
+.hero-cards span {
+    display: grid;
+    place-items: center;
+    background: #e8f4e9;
+    border-radius: .55rem;
+    box-shadow: 0 4px 16px #0e2e31aa;
+    color: #1d5e49;
+    font: 2rem Georgia, serif;
+    height: 4.65rem;
+    width: 3.4rem;
+    position: absolute;
+    top: .3rem;
+}
+.hero-cards span:first-child { left: .45rem; transform: rotate(-17deg); }
+.hero-cards span:last-child { background: #fffef7; color: #ae4c43; left: 3.2rem; transform: rotate(12deg); }
+
+.game-kpis, .standings, .preview {
+    display: grid;
+    gap: .6rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    font-variant-numeric: tabular-nums;
+}
+.game-kpi, .standing {
+    background: color-mix(in srgb, currentColor 4%, transparent);
+    border-radius: .75rem;
+    overflow-wrap: anywhere;
+    padding: .6rem .8rem;
+}
+.game-kpi { border: 1px solid color-mix(in srgb, currentColor 14%, transparent); }
+.game-kpi strong { display: block; font-size: 1.18rem; }
+.game-kpi small, .standing small, .score-table small { display: block; font-size: .79rem; opacity: .8; }
+.standing, .order li { align-items: center; display: flex; gap: .45rem; }
+.standing strong, .order small { margin-left: auto; white-space: nowrap; }
+.rank { opacity: .65; font-size: .85rem; }
+.player-dot {
+    display: inline-block;
+    background: var(--player);
+    border-radius: 50%;
+    height: .6rem;
+    width: .6rem;
+    margin-right: .4rem;
+}
+.seat { overflow-wrap: anywhere; }
+.seat .player-dot { margin-left: .4rem; }
+.order { margin: 0; padding: 0; list-style: none; }
+.order li {
+    border-bottom: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+    padding: .7rem .2rem;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+.order li:first-child small {
+    border-radius: .4rem;
+    background: color-mix(in srgb, #299976 17%, transparent);
+    padding: .2rem .4rem;
+}
+.order small { font-size: .76rem; }
+.steps { display: flex; gap: .5rem; }
+.steps span {
+    flex: 1;
+    padding: .2rem 0 .5rem;
+    border-bottom: 3px solid color-mix(in srgb, currentColor 16%, transparent);
+    font-size: .9rem;
+    opacity: .73;
+}
+.steps .current { border-bottom-color: #279575; font-weight: 700; opacity: 1; }
+.contract { font-size: 1.15rem; overflow-wrap: anywhere; }
+.preview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.winner {
+    background: color-mix(in srgb, #daaa37 22%, transparent);
+    border-left: .25rem solid #c79736;
+    padding: .8rem 1rem;
+    border-radius: .5rem;
+    overflow-wrap: anywhere;
+}
+
+.score-scroll {
+    border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+    border-radius: .75rem;
+    max-height: 32rem;
+    overflow: auto;
+}
+.theme-light { --table-bg: #f8f9f5; --table-head: #edf0e9; --gold: #f4d893; }
+.theme-dark { --table-bg: #141c19; --table-head: #1d2a25; --gold: #785b25; }
+.score-table {
+    border-collapse: separate;
+    border-spacing: 0;
+    font-variant-numeric: tabular-nums;
+    min-width: 100%;
+}
+.score-table :is(td, th) {
+    border-bottom: 1px solid color-mix(in srgb, currentColor 13%, transparent);
+    padding: .55rem .7rem;
+    text-align: left;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+.score-table :is(td, th):nth-child(n+2):nth-child(-n+5) { text-align: right; }
+.score-table thead { position: sticky; top: 0; z-index: 2; background: var(--table-head); }
+.score-table th:first-child { position: sticky; left: 0; z-index: 1; background: var(--table-head); }
+.score-total { background: var(--table-bg); font-size: 1.07rem; font-weight: 700; }
+.leader-cell { background: var(--gold); }
+.positive { background: color-mix(in srgb, #239964 15%, transparent); }
+.negative { background: color-mix(in srgb, #d05b60 16%, transparent); }
+.neutral { background: color-mix(in srgb, currentColor 5%, transparent); }
+
+@media (max-width: 950px) {
+    .standings, .game-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+    .block-container { padding-top: 3rem; }
+    .hero-cards { flex-basis: 5rem; scale: .8; transform-origin: left center; }
+    .rikken-hero { padding: .85rem 1.1rem; }
+    .rikken-hero p { font-size: .85rem; }
+    .steps span { font-size: .8rem; }
+    .standing { font-size: .86rem; padding: .5rem; }
+    .order li { padding: .45rem 0; }
+    .score-table :is(td, th) { padding: .45rem .5rem; }
+    .preview { grid-template-columns: 1fr; }
+}

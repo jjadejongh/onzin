@@ -1,11 +1,24 @@
-# Python-generated files
+# Local data and credentials in any project
+data/
+.env
+.env.*
+!.env.example
+**/.streamlit/secrets.toml
+
+# Virtual environments and caches
+.venv/
+venv/
+.uv-cache/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
 __pycache__/
+.ipynb_checkpoints/
+
+# Python build and test output
 *.py[cod]
 build/
 dist/
 *.egg-info/
-
-# Local environments and caches
-.venv/
-.uv-cache/
-.pytest_cache/
+.coverage
+htmlcov/
